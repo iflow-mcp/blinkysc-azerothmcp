@@ -139,4 +139,6 @@ def print_startup_info():
 
 if __name__ == "__main__":
     print_startup_info()
-    mcp.run(transport="sse")
+    # Support both SSE and stdio transports for testing
+    transport_type = os.getenv("MCP_TRANSPORT", "sse")
+    mcp.run(transport=transport_type)

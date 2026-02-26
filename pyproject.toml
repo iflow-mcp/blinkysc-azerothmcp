@@ -1,0 +1,56 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "iflow-mcp_blinkysc-azerothmcp"
+version = "1.0.0"
+description = "A Model Context Protocol server that provides AI assistants with read-only access to AzerothCore databases and wiki documentation"
+readme = "README.md"
+requires-python = ">=3.10"
+license = {text = "GPL-2.0"}
+authors = [
+    {name = "blinkysc", email = "blinkysc@users.noreply.github.com"},
+]
+keywords = ["mcp", "model-context-protocol", "azerothcore", "wow", "world-of-warcraft", "database"]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Developers",
+    "License :: OSI Approved :: GNU General Public License v2 (GPLv2)",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Topic :: Database",
+    "Topic :: Games/Entertainment",
+]
+
+dependencies = [
+    "mcp[cli]>=1.0.0",
+    "mysql-connector-python>=8.0.0",
+    "python-dotenv>=1.0.0",
+    "matplotlib>=3.7.0",
+    "numpy>=1.24.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=7.0.0",
+    "black>=23.0.0",
+    "ruff>=0.1.0",
+]
+
+[project.scripts]
+azerothmcp = "main:main"
+
+[project.urls]
+Homepage = "https://github.com/blinkysc/azerothMCP"
+Repository = "https://github.com/blinkysc/azerothMCP"
+Issues = "https://github.com/blinkysc/azerothMCP/issues"
+
+[tool.hatch.build.targets.wheel]
+packages = ["azerothmcp", "main.py", "soap_client.py", "sai_comment_generator.py"]
+
+[tool.hatch.build.targets.sdist]
+packages = ["azerothmcp", "main.py", "soap_client.py", "sai_comment_generator.py"]
+include = ["README.md", "LICENSE", "requirements.txt", ".env.example"]
